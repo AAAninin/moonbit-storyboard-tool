@@ -1,0 +1,74 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lin/storyboard_tool"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn analyze(String, String, String) -> String
+
+pub fn check_dialogue_in_segments(Array[Subtitle], Array[Segment]) -> Array[Issue]
+
+pub fn default_config() -> Config
+
+pub fn format_clock(Int32) -> String
+
+pub fn format_timestamp(Int32) -> String
+
+pub fn parse_non_negative_int(String) -> Int32?
+
+pub fn parse_seconds_to_ms(String) -> Int32?
+
+pub fn parse_segments(String) -> (Array[Segment], Array[String])
+
+pub fn parse_srt(String) -> (Array[Subtitle], Array[String])
+
+pub fn parse_timestamp(String) -> Int32?
+
+pub fn render_report(String, Array[Segment], Array[Subtitle], Array[Issue]) -> String
+
+pub fn segment_at(Array[Segment], Int32) -> Segment?
+
+pub fn total_duration_ms(Array[Segment]) -> Int32
+
+pub fn validate_subtitles(Array[Subtitle], Config) -> Array[Issue]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Config {
+  min_duration_ms : Int32
+  max_duration_ms : Int32
+  min_gap_ms : Int32
+  max_chars_per_second : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Issue {
+  index : Int32
+  kind : String
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Segment {
+  id : Int32
+  title : String
+  duration_ms : Int32
+  start_ms : Int32
+  end_ms : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Subtitle {
+  index : Int32
+  start_ms : Int32
+  end_ms : Int32
+  text : String
+}
+
+// Type aliases
+
+// Traits
