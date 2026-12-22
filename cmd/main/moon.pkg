@@ -1,0 +1,6 @@
+import {
+  "lin/storyboard_tool" @lib,
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
